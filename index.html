@@ -126,6 +126,8 @@
     80%, 88% { transform: translateY(var(--end)); }
     100% { transform: translateY(0); }
   }
+  /* ファーストビューのスマホは動かさない（左の見出しや料金に目が向くように） */
+  .phone .screen .scroll { animation: none; }
   @media (prefers-reduced-motion: reduce) {
     .screen .scroll { animation: none; }
   }
