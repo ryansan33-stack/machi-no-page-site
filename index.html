@@ -86,13 +86,18 @@
   .hero .price-line li { background: #fff; border-radius: 12px; padding: 8px 14px; font-size: 0.9rem; border: 1px solid var(--icon-bg); }
   .hero .price-line strong { color: var(--wood); font-size: 1.1rem; }
   .buttons { display: flex; gap: 12px; flex-wrap: wrap; }
-  .hero-visual { position: relative; height: 420px; }
-  .phone {
-    position: absolute; width: 190px; border-radius: 28px; overflow: hidden;
-    border: 7px solid var(--text); background: var(--text);
-    box-shadow: 0 18px 40px rgba(59,49,39,0.22);
+  .hero-visual { position: relative; height: 470px; }
+  /* iPhone 風の枠：細いふち・大きめの角丸・上のカメラ部分 */
+  .phone, .work .shot {
+    position: relative; background: #1C1A18; padding: 6px; border-radius: 36px;
+    box-shadow: 0 0 0 1.5px #4A4640 inset, 0 18px 40px rgba(59,49,39,0.22);
   }
-  .phone img { border-radius: 20px; }
+  .phone { position: absolute; width: 196px; }
+  .phone img, .work .shot img { border-radius: 30px; }
+  .phone::before, .work .shot::before {
+    content: ""; position: absolute; z-index: 1; left: 50%; top: 12px;
+    width: 31%; height: 16px; margin-left: -15.5%; border-radius: 999px; background: #000;
+  }
   .phone.p1 { left: 8%; top: 20px; transform: rotate(-6deg); }
   .phone.p2 { right: 8%; top: 0; transform: rotate(5deg); }
 
@@ -170,8 +175,9 @@
   /* 制作事例 */
   .works { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
   .work { background: #fff; border-radius: var(--radius); padding: 24px; display: grid; grid-template-columns: 150px 1fr; gap: 20px; align-items: center; }
-  .work .shot { border-radius: 16px; overflow: hidden; border: 5px solid var(--text); background: var(--text); }
-  .work .shot img { border-radius: 11px; }
+  .work .shot { padding: 4px; border-radius: 24px; box-shadow: 0 0 0 1px #4A4640 inset, 0 8px 20px rgba(59,49,39,0.15); }
+  .work .shot img { border-radius: 20px; }
+  .work .shot::before { top: 8px; height: 10px; }
   .work .kind { color: var(--leaf); font-size: 0.85rem; margin: 0; }
   .work h3 { margin: 0 0 8px; font-size: 1.15rem; }
   .work p { margin: 0; font-size: 0.92rem; }
@@ -217,9 +223,10 @@
     .brand img { width: 34px; height: 34px; }
     .hero-inner { grid-template-columns: 1fr; padding: 40px 20px 56px; text-align: center; gap: 8px; }
     .hero .price-line, .buttons { justify-content: center; }
-    .hero-visual { height: 300px; order: -1; }
-    .phone { width: 150px; border-width: 5px; border-radius: 22px; }
-    .phone img { border-radius: 16px; }
+    .hero-visual { height: 360px; order: -1; }
+    .phone { width: 150px; padding: 5px; border-radius: 28px; }
+    .phone img { border-radius: 23px; }
+    .phone::before { top: 9px; height: 12px; }
     .phone.p1 { left: 6%; top: 24px; }
     .phone.p2 { right: 6%; }
     section.block { padding: 60px 16px; }
@@ -272,8 +279,8 @@
         </div>
       </div>
       <div class="hero-visual" aria-hidden="true">
-        <div class="phone p1"><img src="images/works/komichi.jpg" alt="" width="600" height="1021"></div>
-        <div class="phone p2"><img src="images/works/hidamari.jpg" alt="" width="600" height="1021"></div>
+        <div class="phone p1"><img src="images/works/komichi.jpg" alt="" width="600" height="1298"></div>
+        <div class="phone p2"><img src="images/works/hidamari.jpg" alt="" width="600" height="1298"></div>
       </div>
     </div>
   </section>
@@ -374,7 +381,7 @@
       <p class="section-lead">お店の雰囲気に合わせて、色や文字の形を変えてお作りします。</p>
       <div class="works">
         <article class="work">
-          <div class="shot"><img src="images/works/komichi.jpg" alt="エスプレッソスタンド こみち のサイトのスマホ画面" loading="lazy" width="600" height="1021"></div>
+          <div class="shot"><img src="images/works/komichi.jpg" alt="エスプレッソスタンド こみち のサイトのスマホ画面" loading="lazy" width="600" height="1298"></div>
           <div>
             <p class="kind">カフェ</p>
             <h3>エスプレッソスタンド こみち</h3>
@@ -383,7 +390,7 @@
           </div>
         </article>
         <article class="work">
-          <div class="shot"><img src="images/works/hidamari.jpg" alt="アトリエ ひだまり のサイトのスマホ画面" loading="lazy" width="600" height="1021"></div>
+          <div class="shot"><img src="images/works/hidamari.jpg" alt="アトリエ ひだまり のサイトのスマホ画面" loading="lazy" width="600" height="1298"></div>
           <div>
             <p class="kind">手作りアクセサリー</p>
             <h3>アトリエ ひだまり</h3>
