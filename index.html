@@ -1,0 +1,465 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>まちのページ｜小さなお店のホームページ制作（さいたま市）</title>
+<meta name="description" content="さいたま市周辺の個人店向けに、スマホで見やすい1ページのホームページを3万円〜でお作りします。更新サポートは月3,000円。Googleマップやインスタの情報から、まずは無料でデモをお作りします。">
+<link rel="icon" href="images/logo-mark-small.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@500;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --wood: #8B6A43;
+    --leaf: #5E7A4C;
+    --sprout: #9BB488;
+    --kinari: #F6F1E7;
+    --kinari-light: #FBF8F2;
+    --icon-bg: #E8DCC6;
+    --text: #3B3127;
+    --muted: #7A6B5C;
+    --radius: 18px;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    font-family: "Zen Maru Gothic", sans-serif;
+    font-weight: 500;
+    color: var(--text);
+    background: var(--kinari);
+    line-height: 1.9;
+  }
+  h1, h2, h3, strong { font-weight: 700; }
+  a { color: inherit; }
+  img { max-width: 100%; height: auto; display: block; }
+
+  /* ヘッダー */
+  header {
+    position: sticky; top: 0; z-index: 10;
+    background: rgba(251, 248, 242, 0.95);
+    backdrop-filter: blur(6px);
+    border-bottom: 1px solid var(--icon-bg);
+  }
+  .header-inner {
+    max-width: 1040px; margin: 0 auto;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 10px 20px; gap: 12px;
+  }
+  .brand { display: flex; align-items: center; gap: 10px; text-decoration: none; }
+  .brand img { width: 40px; height: 40px; }
+  .brand-name { font-weight: 700; font-size: 1.15rem; line-height: 1.1; letter-spacing: 0.04em; }
+  .brand-name small { display: block; font-size: 0.6rem; letter-spacing: 0.25em; color: var(--wood); }
+  nav ul { display: flex; gap: 18px; list-style: none; margin: 0; padding: 0; font-size: 0.9rem; }
+  nav a { text-decoration: none; }
+  nav a:hover { color: var(--leaf); }
+  .nav-cta {
+    background: var(--wood); color: #fff !important; padding: 6px 16px; border-radius: 999px;
+  }
+
+  /* ボタン */
+  .btn {
+    display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+    padding: 14px 28px; border-radius: 999px;
+    text-decoration: none; font-weight: 700; font-size: 1rem;
+    transition: transform .15s ease, box-shadow .15s ease;
+  }
+  .btn:hover { transform: translateY(-2px); }
+  .btn-primary { background: var(--wood); color: #fff; box-shadow: 0 3px 0 #6c5233; }
+  .btn-ghost { border: 2px solid var(--wood); color: var(--wood); background: var(--kinari-light); }
+
+  /* メインビジュアル */
+  .hero { background: var(--kinari-light); overflow: hidden; }
+  .hero-inner {
+    max-width: 1040px; margin: 0 auto; padding: 72px 20px 80px;
+    display: grid; grid-template-columns: 1.15fr 1fr; gap: 40px; align-items: center;
+  }
+  .hero .tag {
+    display: inline-block; background: var(--icon-bg); color: var(--wood);
+    border-radius: 999px; padding: 4px 14px; font-size: 0.85rem; margin: 0 0 16px;
+  }
+  .hero h1 { font-size: clamp(2rem, 5vw, 3rem); line-height: 1.4; margin: 0 0 16px; }
+  .hero h1 em { font-style: normal; color: var(--leaf); }
+  .hero .lead { margin: 0 0 28px; font-size: 1.02rem; }
+  .hero .price-line { display: flex; gap: 10px; flex-wrap: wrap; margin: 0 0 28px; padding: 0; list-style: none; }
+  .hero .price-line li { background: #fff; border-radius: 12px; padding: 8px 14px; font-size: 0.9rem; border: 1px solid var(--icon-bg); }
+  .hero .price-line strong { color: var(--wood); font-size: 1.1rem; }
+  .buttons { display: flex; gap: 12px; flex-wrap: wrap; }
+  .hero-visual { position: relative; height: 420px; }
+  .phone {
+    position: absolute; width: 190px; border-radius: 28px; overflow: hidden;
+    border: 7px solid var(--text); background: var(--text);
+    box-shadow: 0 18px 40px rgba(59,49,39,0.22);
+  }
+  .phone img { border-radius: 20px; }
+  .phone.p1 { left: 8%; top: 20px; transform: rotate(-6deg); }
+  .phone.p2 { right: 8%; top: 0; transform: rotate(5deg); }
+
+  /* セクション共通 */
+  section.block { padding: 80px 20px; }
+  .container { max-width: 1040px; margin: 0 auto; }
+  .section-title { text-align: center; margin: 0 0 40px; }
+  .section-title span { display: block; color: var(--leaf); font-size: 0.8rem; letter-spacing: 0.25em; }
+  .section-title h2 { font-size: clamp(1.5rem, 4vw, 2rem); margin: 4px 0 0; line-height: 1.5; }
+  .section-lead { text-align: center; margin: -20px auto 36px; max-width: 34em; }
+  .white { background: var(--kinari-light); }
+
+  /* お悩み */
+  .worries { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+  .worry { background: #fff; border-radius: var(--radius); padding: 24px; position: relative; }
+  .worry::before {
+    content: ""; position: absolute; left: 28px; bottom: -10px;
+    border: 10px solid transparent; border-top-color: #fff; border-bottom: 0;
+  }
+  .worry p { margin: 0; }
+  .answer {
+    margin: 40px auto 0; max-width: 40em; text-align: center;
+    background: var(--leaf); color: #fff; border-radius: var(--radius); padding: 24px 28px;
+    font-size: 1.05rem;
+  }
+
+  /* できること */
+  .services { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+  .service { background: #fff; border-radius: var(--radius); padding: 32px 28px; border: 1px solid var(--icon-bg); }
+  .service .icon { width: 56px; height: 56px; border-radius: 16px; background: var(--icon-bg); display: grid; place-items: center; margin-bottom: 14px; }
+  .service h3 { margin: 0 0 8px; font-size: 1.25rem; }
+  .service ul { margin: 12px 0 0; padding-left: 1.2em; }
+  .service li { margin: 4px 0; }
+
+  /* 料金 */
+  .plans { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; max-width: 820px; margin: 0 auto; }
+  .plan { background: #fff; border-radius: var(--radius); padding: 32px 28px; text-align: center; border: 2px solid var(--icon-bg); }
+  .plan.main { border-color: var(--wood); }
+  .plan h3 { margin: 0; font-size: 1.15rem; }
+  .plan .amount { font-size: 2.4rem; font-weight: 700; color: var(--wood); margin: 8px 0 0; line-height: 1.3; }
+  .plan .amount small { font-size: 1rem; }
+  .plan .tax { color: var(--muted); font-size: 0.8rem; margin: 0 0 16px; }
+  .plan ul { text-align: left; margin: 0; padding: 0; list-style: none; }
+  .plan li { padding: 8px 0 8px 28px; border-top: 1px dashed var(--icon-bg); position: relative; }
+  .plan li::before {
+    content: ""; position: absolute; left: 4px; top: 16px; width: 12px; height: 7px;
+    border-left: 3px solid var(--leaf); border-bottom: 3px solid var(--leaf); transform: rotate(-45deg);
+  }
+  .free-demo {
+    max-width: 820px; margin: 24px auto 0; background: var(--icon-bg); border-radius: var(--radius);
+    padding: 20px 24px; display: flex; gap: 16px; align-items: center;
+  }
+  .free-demo strong { color: var(--wood); }
+  .free-demo p { margin: 0; }
+  .note { text-align: center; color: var(--muted); font-size: 0.85rem; margin-top: 16px; }
+
+  /* 流れ */
+  .flow { list-style: none; margin: 0 auto; padding: 0; max-width: 760px; counter-reset: flow; }
+  .flow li {
+    counter-increment: flow; display: grid; grid-template-columns: 64px 1fr; gap: 16px;
+    background: #fff; border-radius: var(--radius); padding: 20px 24px; margin-bottom: 14px; position: relative;
+  }
+  .flow li::before {
+    content: counter(flow); width: 56px; height: 56px; border-radius: 50%;
+    background: var(--leaf); color: #fff; font-weight: 700; font-size: 1.4rem;
+    display: grid; place-items: center;
+  }
+  .flow li:not(:last-child)::after {
+    content: ""; position: absolute; left: 51px; bottom: -14px; width: 2px; height: 14px; background: var(--sprout);
+  }
+  .flow h3 { margin: 0; font-size: 1.1rem; }
+  .flow p { margin: 2px 0 0; font-size: 0.95rem; }
+  .flow .free { display: inline-block; background: var(--sprout); color: #fff; border-radius: 6px; font-size: 0.75rem; padding: 0 8px; margin-left: 6px; vertical-align: 2px; }
+
+  /* 制作事例 */
+  .works { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+  .work { background: #fff; border-radius: var(--radius); padding: 24px; display: grid; grid-template-columns: 150px 1fr; gap: 20px; align-items: center; }
+  .work .shot { border-radius: 16px; overflow: hidden; border: 5px solid var(--text); background: var(--text); }
+  .work .shot img { border-radius: 11px; }
+  .work .kind { color: var(--leaf); font-size: 0.85rem; margin: 0; }
+  .work h3 { margin: 0 0 8px; font-size: 1.15rem; }
+  .work p { margin: 0; font-size: 0.92rem; }
+  .work .fictional { display: inline-block; margin-top: 10px; font-size: 0.75rem; color: var(--muted); border: 1px solid var(--icon-bg); border-radius: 999px; padding: 0 10px; }
+
+  /* よくある質問 */
+  .faq { max-width: 760px; margin: 0 auto; }
+  .faq details { background: #fff; border-radius: 14px; margin-bottom: 12px; padding: 0 22px; }
+  .faq summary {
+    cursor: pointer; list-style: none; padding: 18px 28px 18px 34px; position: relative; font-weight: 700;
+  }
+  .faq summary::-webkit-details-marker { display: none; }
+  .faq summary::before { content: "Q"; position: absolute; left: 0; color: var(--leaf); font-weight: 700; }
+  .faq summary::after { content: "＋"; position: absolute; right: 0; color: var(--wood); }
+  .faq details[open] summary::after { content: "－"; }
+  .faq .a { padding: 0 0 18px 34px; position: relative; margin: 0; }
+  .faq .a::before { content: "A"; position: absolute; left: 0; color: var(--wood); font-weight: 700; }
+
+  /* 運営者 */
+  .about { display: grid; grid-template-columns: 200px 1fr; gap: 32px; align-items: center; max-width: 820px; margin: 0 auto; background: #fff; border-radius: var(--radius); padding: 32px; }
+  .about .avatar { width: 160px; height: 160px; margin: 0 auto; border-radius: 50%; background: var(--icon-bg); display: grid; place-items: center; }
+  .about .avatar img { width: 110px; }
+  .about h3 { margin: 0 0 8px; font-size: 1.2rem; }
+  .about p { margin: 0 0 10px; }
+  .about .likes { display: flex; flex-wrap: wrap; gap: 8px; margin: 14px 0 0; padding: 0; list-style: none; }
+  .about .likes li { background: var(--kinari); border-radius: 999px; padding: 2px 12px; font-size: 0.85rem; }
+
+  /* お問い合わせ */
+  .contact { background: var(--leaf); color: #fff; text-align: center; }
+  .contact .section-title span { color: var(--sprout); }
+  .contact .section-title h2 { color: #fff; }
+  .contact p { margin: 0 auto 28px; max-width: 32em; }
+  .contact .btn-primary { background: #fff; color: var(--leaf); box-shadow: 0 3px 0 rgba(0,0,0,0.15); }
+  .contact small { display: block; margin-top: 16px; opacity: 0.85; }
+
+  footer { background: var(--text); color: var(--icon-bg); text-align: center; padding: 32px 20px; font-size: 0.85rem; }
+  footer .brand { justify-content: center; color: #fff; margin-bottom: 8px; }
+  footer p { margin: 4px 0; }
+
+  @media (max-width: 760px) {
+    .header-inner { padding: 8px 14px; }
+    nav li:not(:last-child) { display: none; }
+    .brand img { width: 34px; height: 34px; }
+    .hero-inner { grid-template-columns: 1fr; padding: 40px 20px 56px; text-align: center; gap: 8px; }
+    .hero .price-line, .buttons { justify-content: center; }
+    .hero-visual { height: 300px; order: -1; }
+    .phone { width: 150px; border-width: 5px; border-radius: 22px; }
+    .phone img { border-radius: 16px; }
+    .phone.p1 { left: 6%; top: 24px; }
+    .phone.p2 { right: 6%; }
+    section.block { padding: 60px 16px; }
+    .worries, .services, .plans, .works { grid-template-columns: 1fr; }
+    .work { grid-template-columns: 110px 1fr; padding: 18px; gap: 16px; }
+    .free-demo { flex-direction: column; text-align: center; }
+    .flow li { grid-template-columns: 48px 1fr; padding: 16px 18px; gap: 14px; }
+    .flow li::before { width: 44px; height: 44px; font-size: 1.15rem; }
+    .flow li:not(:last-child)::after { left: 39px; }
+    .about { grid-template-columns: 1fr; text-align: center; padding: 28px 20px; }
+    .about .likes { justify-content: center; }
+  }
+</style>
+</head>
+<body id="top">
+
+<header>
+  <div class="header-inner">
+    <a class="brand" href="#top">
+      <img src="images/logo-mark.svg" alt="" width="40" height="40">
+      <span class="brand-name">まちのページ<small>MACHI NO PAGE</small></span>
+    </a>
+    <nav aria-label="ページ内リンク">
+      <ul>
+        <li><a href="#service">できること</a></li>
+        <li><a href="#price">料金</a></li>
+        <li><a href="#flow">流れ</a></li>
+        <li><a href="#works">制作事例</a></li>
+        <li><a href="#faq">よくある質問</a></li>
+        <li><a class="nav-cta" href="#contact">相談する</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <section class="hero">
+    <div class="hero-inner">
+      <div>
+        <p class="tag">さいたま市の小さなお店へ</p>
+        <h1>小さなお店の<br><em>ホームページ</em>、<br>つくります。</h1>
+        <p class="lead">スマホで見やすい1ページのサイトで、お店の雰囲気・メニュー・場所をまとめて伝えます。</p>
+        <ul class="price-line">
+          <li>1ページサイト <strong>3万円〜</strong></li>
+          <li>更新サポート <strong>月3,000円</strong></li>
+        </ul>
+        <div class="buttons">
+          <a class="btn btn-primary" href="#contact">無料でデモを頼む</a>
+          <a class="btn btn-ghost" href="#works">制作事例を見る</a>
+        </div>
+      </div>
+      <div class="hero-visual" aria-hidden="true">
+        <div class="phone p1"><img src="images/works/komichi.jpg" alt="" width="600" height="1021"></div>
+        <div class="phone p2"><img src="images/works/hidamari.jpg" alt="" width="600" height="1021"></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" id="worries">
+    <div class="container">
+      <div class="section-title"><span>WORRIES</span><h2>こんなお悩み、ありませんか？</h2></div>
+      <div class="worries">
+        <div class="worry"><p>ホームページがなくて、<strong>Google マップとインスタだけ</strong>で案内している</p></div>
+        <div class="worry"><p>昔作ったサイトが、<strong>スマホで見づらい</strong>まま止まっている</p></div>
+        <div class="worry"><p>作りたいけれど、<strong>何から頼めばいいか分からない</strong>。費用も心配</p></div>
+      </div>
+      <p class="answer">まちのページは、お店の「知ってもらう」「来てもらう」を、<br>小さく・手ごろに始めるお手伝いをします。</p>
+    </div>
+  </section>
+
+  <section class="block white" id="service">
+    <div class="container">
+      <div class="section-title"><span>SERVICE</span><h2>できること</h2></div>
+      <div class="services">
+        <div class="service">
+          <div class="icon"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#8B6A43" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="2.5" width="12" height="19" rx="2.5"/><path d="M10 18.5h4"/></svg></div>
+          <h3>スマホで見やすい1ページサイト</h3>
+          <p>お客さんが来店前に知りたいことを、1ページにまとめます。</p>
+          <ul>
+            <li>お店の紹介とこだわり</li>
+            <li>メニューや商品と価格</li>
+            <li>写真ギャラリー</li>
+            <li>営業時間・定休日・地図・電話</li>
+          </ul>
+        </div>
+        <div class="service">
+          <div class="icon"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#5E7A4C" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20l4-1 11-11-3-3L5 16z"/><path d="M14 7l3 3"/></svg></div>
+          <h3>公開後の更新サポート</h3>
+          <p>作って終わりにせず、お店の変化に合わせてサイトを直します。</p>
+          <ul>
+            <li>営業時間や定休日の変更</li>
+            <li>メニュー・価格の書き換え</li>
+            <li>写真の入れ替え</li>
+            <li>お知らせの追加</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" id="price">
+    <div class="container">
+      <div class="section-title"><span>PRICE</span><h2>料金</h2></div>
+      <div class="plans">
+        <div class="plan main">
+          <h3>1ページサイト制作</h3>
+          <p class="amount">30,000<small>円〜</small></p>
+          <p class="tax">［要確認：税込／税別］</p>
+          <ul>
+            <li>スマホ・パソコンの両方に対応</li>
+            <li>お店の雰囲気に合わせたデザイン</li>
+            <li>地図と、タップで電話できるボタン</li>
+            <li>公開までの修正対応</li>
+          </ul>
+        </div>
+        <div class="plan">
+          <h3>更新サポート</h3>
+          <p class="amount">3,000<small>円／月</small></p>
+          <p class="tax">［要確認：税込／税別］</p>
+          <ul>
+            <li>営業時間・メニューの変更</li>
+            <li>写真の入れ替え</li>
+            <li>お知らせの追加</li>
+            <li>DM で気軽に依頼できます</li>
+          </ul>
+        </div>
+      </div>
+      <div class="free-demo">
+        <svg width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="#8B6A43" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="8" width="18" height="13" rx="2"/><path d="M3 12h18M12 8v13M12 8c-2-4-6-4-6-1.5S10 8 12 8zM12 8c2-4 6-4 6-1.5S14 8 12 8z"/></svg>
+        <p><strong>まずは無料でデモをお作りします。</strong><br>Google マップやインスタの情報をもとに見本を作ってお見せします。気に入らなければ、そこで終わりで大丈夫です。</p>
+      </div>
+      <p class="note">※ページ数や機能を増やす場合は、別にお見積もりします。<br>※ドメイン・サーバーの費用：［要確認］</p>
+    </div>
+  </section>
+
+  <section class="block white" id="flow">
+    <div class="container">
+      <div class="section-title"><span>FLOW</span><h2>制作の流れ</h2></div>
+      <ol class="flow">
+        <li><div><h3>情報集め<span class="free">無料</span></h3><p>Google マップやお店のインスタから、基本の情報と雰囲気を集めます。</p></div></li>
+        <li><div><h3>デモをお見せする<span class="free">無料</span></h3><p>集めた情報で見本のサイトを作り、画像でお見せします。</p></div></li>
+        <li><div><h3>ヒアリング・修正</h3><p>メニューや写真、伝えたいことをうかがって、一緒に仕上げます。</p></div></li>
+        <li><div><h3>公開</h3><p>インターネットに公開します。その後は更新サポートでお手伝いします。</p></div></li>
+      </ol>
+      <p class="note">完成までの目安：［要確認］</p>
+    </div>
+  </section>
+
+  <section class="block" id="works">
+    <div class="container">
+      <div class="section-title"><span>WORKS</span><h2>制作事例</h2></div>
+      <p class="section-lead">お店の雰囲気に合わせて、色や文字の形を変えてお作りします。</p>
+      <div class="works">
+        <article class="work">
+          <div class="shot"><img src="images/works/komichi.jpg" alt="エスプレッソスタンド こみち のサイトのスマホ画面" loading="lazy" width="600" height="1021"></div>
+          <div>
+            <p class="kind">カフェ</p>
+            <h3>エスプレッソスタンド こみち</h3>
+            <p>住宅街の小さなエスプレッソスタンド。深煎りの茶色を軸に、落ち着いた大人っぽい雰囲気に。</p>
+            <span class="fictional">架空のお店の制作例です</span>
+          </div>
+        </article>
+        <article class="work">
+          <div class="shot"><img src="images/works/hidamari.jpg" alt="アトリエ ひだまり のサイトのスマホ画面" loading="lazy" width="600" height="1021"></div>
+          <div>
+            <p class="kind">手作りアクセサリー</p>
+            <h3>アトリエ ひだまり</h3>
+            <p>自宅アトリエのアクセサリー作家さん。くすみピンクでやわらかく、オーダーやイベント出店の案内も。</p>
+            <span class="fictional">架空のお店の制作例です</span>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="block white" id="faq">
+    <div class="container">
+      <div class="section-title"><span>FAQ</span><h2>よくある質問</h2></div>
+      <div class="faq">
+        <details>
+          <summary>パソコンが苦手でも頼めますか？</summary>
+          <p class="a">はい、大丈夫です。やりとりはインスタの DM でできます。むずかしい言葉は使わずにご説明します。</p>
+        </details>
+        <details>
+          <summary>お店の写真がなくても作れますか？</summary>
+          <p class="a">インスタに載せている写真や、スマホで撮った写真で作れます。どの写真を使うかは、公開前に必ずご確認いただきます。</p>
+        </details>
+        <details>
+          <summary>無料のデモを見てから断ってもいいですか？</summary>
+          <p class="a">もちろんです。デモをご覧になって、合わないと思ったらそのままで大丈夫です。費用はかかりません。</p>
+        </details>
+        <details>
+          <summary>更新サポートでは何をしてもらえますか？</summary>
+          <p class="a">営業時間やメニューの変更、写真の入れ替え、お知らせの追加などです。DM で「ここを変えたい」と送っていただければ対応します。（月の回数の目安：［要確認］）</p>
+        </details>
+        <details>
+          <summary>さいたま市の外でも頼めますか？</summary>
+          <p class="a">さいたま市周辺のお店を中心にしていますが、やりとりはオンラインでできるので、まずはご相談ください。</p>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" id="about">
+    <div class="container">
+      <div class="section-title"><span>ABOUT</span><h2>運営者について</h2></div>
+      <div class="about">
+        <div class="avatar"><img src="images/logo-mark.svg" alt="まちのページのロゴ" width="110" height="110"></div>
+        <div>
+          <h3>まちのページ</h3>
+          <p>さいたま市で、妻と子ども2人、愛犬1匹と暮らしています。本業はマーケターで、お店の「知ってもらう」「来てもらう」を考えるのが仕事です。</p>
+          <p>休日は家族と公園に行ったり、家の近くで過ごしたり。地元のお店の魅力が、もっとたくさんの人に届くお手伝いができたらうれしいです。</p>
+          <ul class="likes">
+            <li>DIY</li>
+            <li>コーヒー（とくにエスプレッソ）</li>
+            <li>家族と公園</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="block contact" id="contact">
+    <div class="container">
+      <div class="section-title"><span>CONTACT</span><h2>まずは、気軽にご相談ください</h2></div>
+      <p>「うちのお店でも作れる？」「デモを見てみたい」など、どんなことでも大丈夫です。インスタの DM でご連絡ください。</p>
+      <a class="btn btn-primary" href="https://www.instagram.com/machi_no_page/" target="_blank" rel="noopener">Instagram の DM で相談する</a>
+      <small>@machi_no_page</small>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <a class="brand" href="#top">
+    <img src="images/logo-mark.svg" alt="" width="32" height="32">
+    <span class="brand-name">まちのページ</span>
+  </a>
+  <p>さいたま市の小さなお店のホームページ制作</p>
+  <p>&copy; 2026 まちのページ</p>
+</footer>
+
+</body>
+</html>
